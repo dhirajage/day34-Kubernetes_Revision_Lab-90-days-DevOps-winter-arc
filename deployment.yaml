@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: revision-app
+  namespace: day34-revision
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: revision-app
+  template:
+    metadata:
+      labels:
+        app: revision-app
+    spec:
+      containers:
+        - name: app
+          image: winter-arc-app:day32
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000 # Replace 3000 with your actual container port
+          envFrom:
+            - configMapRef:
+                name: revision-app-config
+          # Use httpGet ONLY if /health exists; otherwise use tcpSocket or remove probes
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000 # Replace 3000 with your actual container port
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000 # Replace 3000 with your actual container port
+            initialDelaySeconds: 15
+            periodSeconds: 10

@@ -1,0 +1,10 @@
+# Local secrets & credentials (if added later)
+*.env
+*.pem
+*.key
+kubeconfig*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
